@@ -62,5 +62,9 @@ Note: -1 and -2 must match. -r can be used in addition to -1 and -2 and both sin
 
 `--keep-kmer-info`: Will keep the kmer count information and temporary files (deleted by default)
 
+`--consensus`: Will output a consensus sequence in .fa format for each sample
+
+Note: there are full details about the outputs and what is generated [here](https://github.com/treangenlab/bronko/wiki/Description-of-Outputs)
+
 
 
