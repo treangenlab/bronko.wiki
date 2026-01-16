@@ -20,8 +20,10 @@ bronko call can take a set of reference genome(s) and raw sequencing dataset(s) 
 `-d` `--db`: A bronko database to be queried against, should not be used also with `-g`
 
 ### Samples Input
-`-r` `--reads`: Input single-end reads (can use *.fastq(.gz) for multiple samples, or space separate multiple individual files)
-`-1` `--first-pairs`: Input first pairs for paired end reads (can use *_1.fastq(.gz) for multiple samples, or space separate multiple individual files)
+`-r` `--reads`: Input single-end reads (can use *.fastq(.gz) for multiple samples, or space separate multiple individual files)   
+
+`-1` `--first-pairs`: Input first pairs for paired end reads (can use *_1.fastq(.gz) for multiple samples, or space separate multiple individual files)  
+
 `-2` `--second-pairs`: Input second pairs for paired end reads (can use *_2.fastq(.gz) for multiple samples, or space separate multiple individual files)
 
 Note: -1 and -2 must match. -r can be used in addition to -1 and -2 and both single-end and paired end samples will be run
