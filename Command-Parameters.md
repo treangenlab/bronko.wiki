@@ -4,6 +4,8 @@ bronko build allows users to build a prebuilt database of viral genomes to query
 
 `-g` `--genomes`: The fasta files to be built into the database (can use *.fasta to include multiple, or space seperate multiple individual files)
 
+`--file-input`: If you want, you can specify a txt file where each line is a path to a fasta file, and this will be used as well. Note this can be used in addition to or separately from `-g`. 
+
 `-k` `--kmer-size`: The kmer size to be used (default 21). We recommend between 15-25, with smaller values you may get more sensitivity, but could also run into more false positives
 
 `-o` `--output`: The location you would like the database to be output to (.bkdb will be appended), so for instance "influenza_db" would create "influenza_db.bkdb" in the folder where the command was run
@@ -27,6 +29,8 @@ bronko call can take a set of reference genome(s) and raw sequencing dataset(s) 
 `-2` `--second-pairs`: Input second pairs for paired end reads (can use *_2.fastq(.gz) for multiple samples, or space separate multiple individual files)
 
 Note: -1 and -2 must match. -r can be used in addition to -1 and -2 and both single-end and paired end samples will be run
+
+`--file-input`: If you want, you can specify a txt file where each line is a sample. If it is a single-end sample, then that should be the only thing in the file, whereas paired-end reads should be tab or space-delimited on the same line (R1 first, R2 second). This command can be used alone or in combination with `-r` and `-1/-2`
 
 ### Mapping algorithm parameters
 `-k` `--kmer-size`: Kmer size used for mapping (should match bronko db, default=21). The primary consideration here is that increasing the k-mer size will slightly reduce the method's sensitivity in variant-dense regions (when >2 variants are present within a given region of length k). However, reducing the size will have the opposite affect, where there may be more spurious matches from intra-genomic repeats
