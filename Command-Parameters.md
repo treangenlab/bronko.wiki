@@ -21,6 +21,8 @@ bronko call can take a set of reference genome(s) and raw sequencing dataset(s) 
 
 `-d` `--db`: A bronko database to be queried against, should not be used also with `-g`
 
+Note: if you would like to use a file to build a database within the `call` command, please just use the `build` command first and then load the db with `-d`
+
 ### Samples Input
 `-r` `--reads`: Input single-end reads (can use *.fastq(.gz) for multiple samples, or space separate multiple individual files)   
 
