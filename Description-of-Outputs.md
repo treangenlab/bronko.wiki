@@ -29,7 +29,7 @@ bronko produces an overview output file with general statistics about each sampl
 
 Some brief notes that might be helpful when interpreting these outputs:
 - For high-quality amplicon sequencing, we tend to like to see 95-99% breadth of coverage; otherwise, you may want to try to make sure there are more representative genomes in your database.
-- The number of perfect kmers is limited by the size of the genome, so as long as coverage is sufficient, this should be 
+- The number of perfect kmers is limited by the size of the genome, so as long as coverage is sufficient, this should be pretty consistent
 - Generally, we find that the number of variant kmers is highly correlated with the sequencing depth of the sample. If you find that you have super high sequencing depth (say > 10000x), you may want to play with the `--min-kmers` parameter and increase it to something more like 10. Please note that this may affect minor variant inference, though (as these kmers are useful in differentiating between signal and noise).  
 - Unmapped kmers are similarly not super informative for the most part, unless you are seeing lots of unmapped kmers 
 
