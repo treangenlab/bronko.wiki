@@ -60,6 +60,24 @@ Note: -1 and -2 must match. -r can be used in addition to -1 and -2 and both sin
 
 `--noise-multiplier`: How much greater (1x, 1.5x, etc) the minor allele frequency of a variant must be above estimated baseline noise in that region (must be > 1.0x). Note that for variants under 1%, multiplier will be increased exponentially up to +0.5 more [default: 1.5]. This should in most cases be set between 1.2-2, with lower numbers returning more variants (increased sensitivity, lower precision potentially)
 
+### Indel detection parameters
+
+We find indels by looking for sharp drops in coverage across the pileup. Reads carrying an indel stop matching the reference at the junction, so their kmers drop out and depth falls off a cliff, then comes back once you get past it. We pair a drop with the next rise, rebuild the sequence in between from the reads themselves, and splice that into the consensus. Variants then get re-called against the new consensus, but the VCF always reports positions on the original reference.
+
+`--no-indels`: Turn off indel detection and reconstruction completely. The consensus won't have any indels in it and we skip the second pass, so everything gets called against the reference we originally picked. Useful if you only care about SNVs, or if you want a baseline to compare against.
+
+`--indel-max-ratio`: How sharp a coverage drop has to be for us to flag it (default 0.5). We compare depth between each pair of neighboring positions and flag it when min/max falls under this, so at 0.5 the depth has to at least halve (or double) between two bases right next to each other. Setting this higher will flag gentler slopes and pick up lower frequency indels, but you'll start catching normal coverage noise too. Setting it lower means only near-total dropouts get flagged, which basically limits you to indels close to 100%.
+
+`--indel-min-depth`: Minimum depth on the high side of a drop for us to consider it (default 100). This is mostly there to keep us from calling indels out of low coverage noise, where depth bounces around between neighboring positions for no real reason. It also sets where we consider usable coverage to start and stop on a segment, which is what decides whether an event gets treated as an internal indel or as a sequence end. Raise it for noisy or shallow data.
+
+`--indel-max-drop-depth`: Maximum depth on the low side of a drop for us to consider it (default 200). Note this is an absolute depth and not a ratio, so it depends on how deep your data is. If you're sitting at 50,000x, a real 50% indel still leaves ~25,000x on the low side and we'll skip right over it. If you have deep amplicon data you need to raise this.
+
+`--indel-width`: How far apart a drop and the following rise can be for us to pair them into one indel (default 100). This is basically the largest indel we'll try to rebuild. If a drop doesn't have a rise within this window we leave it alone and don't reconstruct anything. Raise it if you're looking for large deletions.
+
+The two depth parameters work together as a window, so we only flag a drop if the high side is above `--indel-min-depth` and the low side is under `--indel-max-drop-depth`. The defaults assume you're somewhere in the hundreds to low thousands of x. If your coverage is much deeper than that you need to move both of them up together, otherwise we'll quietly skip everything - this is the most common reason indels don't show up in deep amplicon data. Run with `--verbose` to see how many breakpoints we flagged and what got reconstructed.
+
+One thing to be aware of in the output: if we reconstruct an indel the consensus changes length, so `--pileup` positions are on the corrected consensus (marked `reconstructed` in the reference_source column) and won't line up with the VCF at or after an indel. You'll also see a depth dip in the pileup around any indel that isn't at 100%. The reads carrying the other allele don't have matching kmers there so they don't contribute any base counts, but that's the minor allele and not a coverage problem - the DP/DP4 in the VCF accounts for both.
+
 
 ### Output Files
 `-o` `--output`: Folder to output all of the vcf files and general overview for a bronko run (required, default=bronko_output)
