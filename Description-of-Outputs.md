@@ -1,10 +1,10 @@
 
-bronko can produce a number of outputs from the `bronko map` command. Below is a description of each, and some tips on interpreting the output.
+bronko can produce a number of outputs from the `bronko call` command. Below is a description of each, and some tips on interpreting the output.
 
 ## Overview of outputs
 In the output folder for the run (by default `bronko_output` in the location where the command was launched), there will be a number of files.
 
-There will be one overview file labelled `bronko_overview.tsv`-
+There will be one overview file labelled `bronko_overview.tsv` as well as a logging file `bronko.log`.
 
 Then there will also be between 1-n files for each sample, where n will depend on the output formats requested:
 - `[sample_name].vcf` (default, always present)
