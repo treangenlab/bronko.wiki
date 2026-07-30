@@ -43,6 +43,8 @@ Note: -1 and -2 must match. -r can be used in addition to -1 and -2 and both sin
 
 `--n-fixed`: The number of fixed positions at each end of the kmer. By default this is 2, and we recommend either 0, 1, or 2. This will be ignored when the `--use-full-kmer` flag is on.
 
+`--bucket-filter`: A spaced-k-mer pattern (given by a string of 1s and 0s of length k) to filter buckets being used. Will overwrite both `--n-fixed` and `--use-full-kmer` if specified. This can be used to improve speed and memory efficiency of the call command, at the risk of losing some sensitivity. 
+
 ### Variant calling parameters
 `--min-af`: Default minimum allele frequency to report over (by default this is 0.03 / 3%), but can be set much lower if interested in lower frequency variants (0.005 / 0.5% for instance). Our model will differentiate between real variants and noise, just be aware that more FPs may be introduced the lower MAF you set.
 
